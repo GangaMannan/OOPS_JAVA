@@ -1,0 +1,83 @@
+package Practical;
+
+//Animal.java(superclass)
+public class Animal {
+	protected String name;
+	public Animal(String name) {
+		this.name = name;
+	}
+public void speak() {
+	System.out.println(name + " make a sound.");
+}
+public void info() {
+	System.out.println("this is an animal named " + name);
+}
+}
+-------------------------------------------------------------------------------
+
+package Practical;
+
+//dog.java(subclass implementing interface)
+public class Dog extends Animal implements Pet{
+	private String owner;
+	public Dog(String name, String owner) {
+		super(name);   //call superclass constructor
+		this.owner = owner;
+	}
+	@Override
+	public void speak() {
+		System.out.println(name + " barks: Woof!");
+	}
+	@Override
+	public void play() {
+		System.out.println(name + " plays fetch with " + owner);
+	}
+	@Override
+	public String getOwnerName() {
+		return owner;
+	}
+	//additional method
+	public void wagTail() {
+		System.out.println(name + " is wagging its tail.");
+	}
+}
+
+---------------------------------------------------------------------------------------------
+
+package Practical;
+
+//Pet.java(interface)
+public interface Pet {
+	void play();
+	String getOwnerName();
+}
+
+----------------------------------------------------------------------------------------------
+
+package Practical;
+
+//InheritanceInterfaceDemo.java (driver)
+public class Inheritance {
+	public static void main(String[] args) {
+		Animal generic = new Animal("Generic");
+		generic.speak();
+		
+		Dog d = new Dog("Buddy", "Alics");
+		d.speak();
+		d.play();
+		d.info();
+		d.wagTail();
+		
+		//Polumorphism: Treat Dog as Animal
+		Animal petAsAnimal = new Dog("Rex", "Bob");
+		petAsAnimal.speak();
+		//petAsAnimal.play();	// compile error reference type Animal doesnt have play
+		
+		// if you want to call play(),cast:
+		if(petAsAnimal instanceof Pet) {
+			((Pet) petAsAnimal).play();
+		}
+		}
+}
+
+------------------------------------------------X---------------------------------------------------
